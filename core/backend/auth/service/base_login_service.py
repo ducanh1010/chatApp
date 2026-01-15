@@ -1,4 +1,6 @@
 from rest_framework import exceptions
+from rest_framework_simplejwt.tokens import RefreshToken
+from core.backend.auth.auth_token.consumer_token import ConsumerRefreshToken
 
 
 class BaseLoginService:
@@ -15,8 +17,13 @@ class BaseLoginService:
 
         if not user.check_password(request['password']):
             raise exceptions.AuthenticationFailed()
+
+        refresh = ConsumerRefreshToken.for_user(user)
+        access = refresh.access_token
+
         return {
-            "access_token": "skamnlksdnvjskdnv",
-            "refresh_token": "jdnvjsdkvjsndvjksdn",
-            "exp": "160",
+            "access_token": str(access),
+            "refresh_token": str(refresh),
+            "exp": access.payload["exp"],
+            "token_type": "Bearer"
         }

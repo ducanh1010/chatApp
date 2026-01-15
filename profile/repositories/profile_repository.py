@@ -4,7 +4,8 @@ class ProfileRepository:
     model = Profile
 
     def get_by_user(self, user):
-        return self.model.objects.get(user=user)
+        profile, created = self.model.objects.get_or_create(user=user)
+        return profile
 
     def update(self, profile, **data):
         for key, value in data.items():

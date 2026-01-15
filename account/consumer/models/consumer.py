@@ -1,7 +1,7 @@
 from core.enums.user_type import UserType
 from core.mixin.soft_delete_mixin import SoftDeleteMixin
 from core.mixin.time_stamp_mixin import TimeStampMixin
-from core.models.base_auth_model import BaseAuth
+from core.models.base_model import BaseAuth
 
 
 

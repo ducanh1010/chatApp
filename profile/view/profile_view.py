@@ -9,12 +9,7 @@ class ProfileView(APIView):
     """
     only user can view profile
     """
-    #permission_classes = [IsAuthenticated]
-
-    permission_classes = [AllowAny]
-    """
-    everyone can view profile
-    """
+    permission_classes = [IsAuthenticated]
     def get(self, request):
         profile = ProfileService().get_my_profile(request.user)
         return Response(ProfileSerializer(profile).data)
@@ -29,6 +24,7 @@ class ProfileView(APIView):
             partial=True
         )
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        # Update profile fields manually since it's a Serializer not ModelSerializer
+        ProfileService().update_my_profile(request.user, serializer.validated_data)
 
         return Response({"success": True})
