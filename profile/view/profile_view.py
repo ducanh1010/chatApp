@@ -24,7 +24,6 @@ class ProfileView(APIView):
             partial=True
         )
         serializer.is_valid(raise_exception=True)
-        # Update profile fields manually since it's a Serializer not ModelSerializer
         ProfileService().update_my_profile(request.user, serializer.validated_data)
 
         return Response({"success": True})

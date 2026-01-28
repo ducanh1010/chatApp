@@ -1,5 +1,6 @@
 from django.utils import timezone
 
+from account.consumer.models import Consumer
 from core.mixin.time_stamp_mixin import TimeStampMixin
 
 
@@ -33,5 +34,8 @@ class BaseRepository:
     def delete(self, instance):
         instance.delete()
 
-    def filter(self, **kwargs):
-        return self.model.objects.filter(**kwargs)
+    def filter(self, *args, **kwargs):
+        """Filter users with Q objects support"""
+        if args:
+            return Consumer.objects.filter(*args, **kwargs)
+        return Consumer.objects.filter(**kwargs)

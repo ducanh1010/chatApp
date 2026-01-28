@@ -1,6 +1,6 @@
 from rest_framework import exceptions
 from rest_framework_simplejwt.tokens import RefreshToken
-from core.backend.auth.auth_token.consumer_token import ConsumerRefreshToken
+from core.backend.auth.auth_token.consumer_refresh_token import ConsumerRefreshToken
 
 
 class BaseLoginService:

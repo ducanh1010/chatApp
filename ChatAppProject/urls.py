@@ -17,11 +17,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.urls import path, include
+
+from account.consumer.view.consumer_search_view import UserSearchView
 from core.view.home_view import home
 
 urlpatterns = [
-    path('', home),
-    path('admin/', admin.site.urls),
-    path('api/', include('account.consumer.routing.user_urls.routing')),
-    path("api/profile/", include("profile.routing.profile_urls.routing")),
+        path('', home),
+        path('admin/', admin.site.urls),
+        path('api/', include('account.consumer.routing.user_urls.routing')),
+        path("api/profile/", include("profile.routing.profile_urls.routing")),
+        path('api/friends/', include('friendship.routing.fr_urls.routing')),
 ]
