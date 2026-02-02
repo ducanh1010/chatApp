@@ -12,7 +12,9 @@ class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         profile = ProfileService().get_my_profile(request.user)
-        return Response(ProfileSerializer(profile).data)
+        data = ProfileSerializer(profile).data
+        data['id'] = request.user.id  # Thêm ID của user để frontend lấy được myId
+        return Response(data)
 
 
     def put(self, request):

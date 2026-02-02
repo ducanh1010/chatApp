@@ -1,5 +1,6 @@
 import urllib.parse
 from channels.db import database_sync_to_async
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from rest_framework_simplejwt.tokens import AccessToken
 from account.consumer.models.consumer import Consumer
@@ -23,10 +24,13 @@ class JWTAuthMiddleware:
 
         if token:
             try:
-                access_token = AccessToken(token)
+                signing_key = settings.SIMPLE_JWT.get('SIGNING_KEY', settings.SECRET_KEY)
+                access_token = AccessToken(token, verify=True)
+
                 user_id = access_token["user_id"]
                 scope["user"] = await get_user(user_id)
-            except Exception:
+            except Exception as e:
+                print(f"❌ Lỗi giải mã Token: {e}")
                 scope["user"] = AnonymousUser()
         else:
             scope["user"] = AnonymousUser()
