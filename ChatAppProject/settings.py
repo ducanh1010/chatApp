@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'account',
     'profile.app.ProfileConfig',
     'friendship',
+    'chatapp',
+    'channels',
 ]
 
 AUTH_USER_MODEL = 'account.Consumer'
@@ -92,7 +94,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ChatAppProject.wsgi.application'
 
-
+ASGI_APPLICATION = 'ChatAppProject.asgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
@@ -101,6 +103,15 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
+}
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("127.0.0.1", 6380)],
+        },
+    },
 }
 
 

@@ -35,7 +35,9 @@ class BaseRepository:
         instance.delete()
 
     def filter(self, *args, **kwargs):
-        """Filter users with Q objects support"""
+        """
+        Filter users with Q objects support
+        """
         if args:
             return Consumer.objects.filter(*args, **kwargs)
         return Consumer.objects.filter(**kwargs)
