@@ -5,6 +5,7 @@ from rest_framework_simplejwt.tokens import AccessToken
 from account.consumer.models.consumer import Consumer
 
 @database_sync_to_async
+
 def get_user(user_id):
     try:
         return Consumer.objects.get(id=user_id)
